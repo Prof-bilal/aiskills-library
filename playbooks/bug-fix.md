@@ -1,19 +1,47 @@
-# Bug fix playbook
+# Bug-fix playbook
 
 ## Inputs
-Goal, constraints, repository state, and expected artifact.
+
+- Reported behavior, expected behavior, and reproduction steps.
+- Environment, version, and frequency.
+- Blast radius and whether a workaround is live.
+- Recovery point before any change.
 
 ## Stages
-repo-explorer → requirements-checker → planner → implementation skill → qa-engineer → regression check
 
-## Required artifacts
-Plan, changed files or research notes, checks, and a final verification report.
+| Stage | Owner | Output | Gate |
+|---|---|---|---|
+| 1. Reproduce | qa-engineer | Failing check and exact command | Failure is deterministic or characterized |
+| 2. Locate | repo-explorer | Path from entry point to defect | Evidence, not a guess |
+| 3. Hypothesize | execution-grinder | One discriminating experiment | New evidence possible |
+| 4. Fix | owning engineer | Smallest change and test | Original case fails before, passes after |
+| 5. Regress | qa-engineer | Adjacent checks | Shared code paths covered |
+| 6. Review | code-reviewer | Review report | No blocker |
+| 7. Integrate | git-workflow | Focused commit | Ref and checks verified |
 
-## Decision gates
-Do not advance when required evidence, permissions, or acceptance criteria are missing. Record the blocker and escalation owner.
+## Gates
+
+- No fix without reproduction, unless the failure is production-only and containment is the priority.
+- No "fixed" claim without the failing case passing.
+- No unrelated cleanup in the fix commit.
+- No closure while the root cause is unknown and likely to recur.
+
+## Rollback
+
+Every fix has a revert path. A data-changing fix also has a backup or compensating action before deployment.
 
 ## Failure handling
-Preserve the failure output, avoid repeating an unchanged approach, and return to the earliest stage whose assumption is unsupported.
+
+If two attempts produce no new evidence, switch to `execution-grinder` and follow its budget. If the defect is a security issue, stop and route to `security-reviewer` before public discussion.
 
 ## Completion
-All required stages have accepted outputs, relevant checks pass, and unresolved risk is explicitly reported.
+
+Original reproduction passes, adjacent checks pass, root cause is recorded, and the fix is merged with verification evidence.
+
+## Metrics
+
+- Time from reproduction to failing check.
+- Number of attempts that produced new evidence.
+- Regression cases added to prevent recurrence.
+- Reopen rate for the same defect.
+

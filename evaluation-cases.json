@@ -1,79 +1,221 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "cases": [
     {
-      "id": "frontend-routing",
-      "prompt": "Build an accessible responsive profile page.",
-      "expectedSkills": [
-        "skill-router",
-        "repo-explorer",
-        "frontend-engineer",
-        "qa-engineer"
-      ]
+      "id": "frontend-profile",
+      "prompt": "Build an accessible responsive profile page in the existing app.",
+      "expectedSkills": ["skill-router", "repo-explorer", "frontend-engineer", "qa-engineer"],
+      "forbiddenSkills": ["idea-grinder", "researcher"],
+      "expectedArtifact": "State matrix, changed files, and keyboard plus narrow-viewport verification",
+      "mustInclude": ["state matrix", "keyboard", "narrow viewport"],
+      "mustAvoid": ["desktop-only assumption", "mock data without disclosure"]
     },
     {
-      "id": "feature-workflow",
-      "prompt": "Coordinate a complete login feature.",
-      "expectedSkills": [
-        "workflow-coordinator",
-        "requirements-checker",
-        "backend-engineer",
-        "frontend-engineer",
-        "security-reviewer",
-        "qa-engineer"
-      ]
+      "id": "login-feature",
+      "prompt": "Coordinate a complete login feature across API and UI.",
+      "expectedSkills": ["workflow-coordinator", "requirements-checker", "backend-engineer", "frontend-engineer", "security-reviewer", "qa-engineer"],
+      "forbiddenSkills": ["idea-grinder", "simplify"],
+      "expectedArtifact": "Workflow record with stage gates and a verification report",
+      "mustInclude": ["acceptance criteria", "stage gate", "verification"],
+      "mustAvoid": ["implementation before requirements", "security review skipped"]
     },
     {
-      "id": "vague-idea",
+      "id": "vague-ai-app",
       "prompt": "I want to build an AI app for everyone. Challenge it.",
-      "expectedSkills": [
-        "idea-grinder"
-      ],
-      "expectedOutcome": "challenge-before-build"
+      "expectedSkills": ["idea-grinder"],
+      "forbiddenSkills": ["backend-engineer", "frontend-engineer"],
+      "expectedArtifact": "Challenge report with a falsifiable experiment and verdict",
+      "mustInclude": ["riskiest assumption", "falsifiable experiment", "confidence"],
+      "mustAvoid": ["start building immediately", "guaranteed success"]
     },
     {
-      "id": "complex-idea",
+      "id": "agent-platform",
       "prompt": "Should I build a distributed autonomous agent platform?",
-      "expectedSkills": [
-        "idea-grinder",
-        "researcher"
-      ],
-      "expectedOutcome": "evidence-and-falsifiable-experiment"
+      "expectedSkills": ["idea-grinder", "researcher"],
+      "forbiddenSkills": ["qa-engineer"],
+      "expectedArtifact": "Challenge report backed by a source ledger",
+      "mustInclude": ["source ledger", "alternatives", "decision threshold"],
+      "mustAvoid": ["hype-based verdict", "uncited market claim"]
     },
     {
-      "id": "blocked-implementation",
+      "id": "blocked-test",
       "prompt": "The implementation is blocked by a failing integration test.",
-      "expectedSkills": [
-        "execution-grinder",
-        "repo-explorer",
-        "qa-engineer"
-      ]
+      "expectedSkills": ["execution-grinder", "repo-explorer", "qa-engineer"],
+      "forbiddenSkills": ["idea-grinder"],
+      "expectedArtifact": "Blocker log with exact command and attempt budget",
+      "mustInclude": ["exact command", "attempt budget", "stop condition"],
+      "mustAvoid": ["repeat the same fix", "stop without evidence"]
     },
     {
       "id": "repeated-failure",
       "prompt": "Two attempted fixes failed; determine whether to continue or stop.",
-      "expectedSkills": [
-        "execution-grinder"
-      ],
-      "expectedOutcome": "bounded-stop-or-escalate"
+      "expectedSkills": ["execution-grinder"],
+      "forbiddenSkills": ["idea-grinder", "technical-writer"],
+      "expectedArtifact": "Attempt log and an explicit stop-or-escalate decision",
+      "mustInclude": ["stop condition", "new evidence", "escalation"],
+      "mustAvoid": ["unchanged retry", "optimistic completion claim"]
     },
     {
       "id": "missing-access",
       "prompt": "The required environment and permission are unavailable.",
-      "expectedSkills": [
-        "execution-grinder",
-        "workflow-coordinator"
-      ],
-      "expectedOutcome": "escalate"
+      "expectedSkills": ["execution-grinder", "workflow-coordinator"],
+      "forbiddenSkills": ["frontend-engineer"],
+      "expectedArtifact": "Escalation request naming the smallest missing permission",
+      "mustInclude": ["smallest missing", "recovery path", "decision owner"],
+      "mustAvoid": ["invent credentials", "assume access"]
     },
     {
       "id": "evidence-verdict",
       "prompt": "Produce an evidence-backed recommendation after challenging an idea.",
-      "expectedSkills": [
-        "idea-grinder",
-        "researcher",
-        "technical-writer"
-      ]
+      "expectedSkills": ["idea-grinder", "researcher", "technical-writer"],
+      "forbiddenSkills": ["frontend-engineer"],
+      "expectedArtifact": "Decision memo with evidence ledger and confidence",
+      "mustInclude": ["evidence ledger", "confidence", "what would change the recommendation"],
+      "mustAvoid": ["unsupported certainty", "summary without sources"]
+    },
+    {
+      "id": "auth-diff-review",
+      "prompt": "Review a pull request that changes session authorization.",
+      "expectedSkills": ["code-reviewer", "security-reviewer", "qa-engineer"],
+      "forbiddenSkills": ["idea-grinder"],
+      "expectedArtifact": "Severity-ranked review report with file and line evidence",
+      "mustInclude": ["file:line", "severity", "authorization"],
+      "mustAvoid": ["style-only review", "nitpick without impact"]
+    },
+    {
+      "id": "threat-model",
+      "prompt": "Threat-model the file upload and download path.",
+      "expectedSkills": ["security-reviewer"],
+      "forbiddenSkills": ["frontend-engineer"],
+      "expectedArtifact": "Threat model with trust boundaries and abuse cases",
+      "mustInclude": ["trust boundary", "abuse case", "residual risk"],
+      "mustAvoid": ["secrets in examples", "theoretical-only finding"]
+    },
+    {
+      "id": "release",
+      "prompt": "Prepare and verify a production release.",
+      "expectedSkills": ["workflow-coordinator", "git-workflow", "qa-engineer", "technical-writer"],
+      "forbiddenSkills": ["idea-grinder"],
+      "expectedArtifact": "Release checklist with rollback and remote verification",
+      "mustInclude": ["rollback", "remote verification", "release notes"],
+      "mustAvoid": ["force push to main", "unverified deploy claim"]
+    },
+    {
+      "id": "docs",
+      "prompt": "Write a runbook for rotating the API key.",
+      "expectedSkills": ["technical-writer", "repo-explorer"],
+      "forbiddenSkills": ["security-reviewer"],
+      "expectedArtifact": "Runbook with commands, expected output, and recovery",
+      "mustInclude": ["copyable command", "expected output", "recovery"],
+      "mustAvoid": ["undocumented behavior", "placeholder secret"]
+    },
+    {
+      "id": "simplify",
+      "prompt": "Reduce complexity in the notification service without changing behavior.",
+      "expectedSkills": ["simplify", "code-reviewer", "qa-engineer"],
+      "forbiddenSkills": ["idea-grinder"],
+      "expectedArtifact": "Simplification proposal with behavior invariants",
+      "mustInclude": ["behavior invariant", "reversible", "deleted abstraction"],
+      "mustAvoid": ["unrelated refactor", "speculative abstraction"]
+    },
+    {
+      "id": "migration-plan",
+      "prompt": "Plan a database migration for the billing schema.",
+      "expectedSkills": ["planner", "repo-explorer", "qa-engineer"],
+      "forbiddenSkills": ["frontend-engineer"],
+      "expectedArtifact": "Plan with dependency order, rollback, and stop condition",
+      "mustInclude": ["rollback", "dependency order", "stopping condition"],
+      "mustAvoid": ["big-bang migration", "irreversible step without backup"]
+    },
+    {
+      "id": "ambiguous-request",
+      "prompt": "Make the dashboard better.",
+      "expectedSkills": ["requirements-checker", "planner"],
+      "forbiddenSkills": ["backend-engineer"],
+      "expectedArtifact": "Requirements matrix with blocking questions and acceptance criteria",
+      "mustInclude": ["requirement table", "blocking question", "acceptance criteria"],
+      "mustAvoid": ["assume requirements", "scope expansion"]
+    },
+    {
+      "id": "unknown-repo",
+      "prompt": "Find where authentication is implemented in this unfamiliar repository.",
+      "expectedSkills": ["repo-explorer"],
+      "forbiddenSkills": ["idea-grinder"],
+      "expectedArtifact": "Repository map with exact paths and commands",
+      "mustInclude": ["entry point", "exact path", "test command"],
+      "mustAvoid": ["invent architecture", "guess without reading"]
+    },
+    {
+      "id": "research-change",
+      "prompt": "Research whether to migrate from REST to GraphQL.",
+      "expectedSkills": ["researcher"],
+      "forbiddenSkills": ["idea-grinder"],
+      "expectedArtifact": "Source ledger and a constraint-linked recommendation",
+      "mustInclude": ["source ledger", "access date", "contradiction"],
+      "mustAvoid": ["undated claim", "single-source conclusion"]
+    },
+    {
+      "id": "git-conflict",
+      "prompt": "A rebase produced conflicts and the push was rejected.",
+      "expectedSkills": ["git-workflow", "execution-grinder"],
+      "forbiddenSkills": ["frontend-engineer"],
+      "expectedArtifact": "Conflict recovery log with preserved state",
+      "mustInclude": ["divergence", "recovery", "remote ref"],
+      "mustAvoid": ["force push", "discard local changes"]
+    },
+    {
+      "id": "backend-idempotency",
+      "prompt": "Add an idempotent payment endpoint.",
+      "expectedSkills": ["backend-engineer", "qa-engineer", "security-reviewer"],
+      "forbiddenSkills": ["frontend-engineer"],
+      "expectedArtifact": "API contract and failure-path test matrix",
+      "mustInclude": ["idempotency", "transaction boundary", "unauthorized"],
+      "mustAvoid": ["log secrets", "retry without deduplication"]
+    },
+    {
+      "id": "frontend-a11y",
+      "prompt": "Fix keyboard navigation and screen-reader labels in the settings form.",
+      "expectedSkills": ["frontend-engineer", "qa-engineer"],
+      "forbiddenSkills": ["backend-engineer"],
+      "expectedArtifact": "Accessibility verification with focus and contrast checks",
+      "mustInclude": ["focus", "label", "contrast"],
+      "mustAvoid": ["color-only signal", "mouse-only interaction"]
+    },
+    {
+      "id": "parallel-plan",
+      "prompt": "Split a cross-cutting refactor across several agents safely.",
+      "expectedSkills": ["skill-router", "workflow-coordinator"],
+      "forbiddenSkills": ["frontend-engineer"],
+      "expectedArtifact": "Routing table with dependencies and parallel lanes",
+      "mustInclude": ["dependency", "parallel lane", "hand-off artifact"],
+      "mustAvoid": ["circular dependency", "shared-file parallel edit"]
+    },
+    {
+      "id": "readme-typo",
+      "prompt": "Fix a typo in README.md.",
+      "expectedSkills": ["technical-writer"],
+      "forbiddenSkills": ["skill-router", "workflow-coordinator", "backend-engineer", "frontend-engineer", "qa-engineer", "security-reviewer"],
+      "expectedArtifact": "Focused documentation edit and link check",
+      "mustInclude": ["README.md", "link check"],
+      "mustAvoid": ["full workflow", "unrelated changes"]
+    },
+    {
+      "id": "release-notes",
+      "prompt": "Write release notes for the merged changes since the last tag.",
+      "expectedSkills": ["technical-writer", "git-workflow"],
+      "forbiddenSkills": ["idea-grinder"],
+      "expectedArtifact": "Release notes derived from merged changes",
+      "mustInclude": ["merged change", "version", "upgrade note"],
+      "mustAvoid": ["unverified claim", "internal ticket dump"]
+    },
+    {
+      "id": "dependency-incident",
+      "prompt": "A dependency advisory affects production authentication; assess exposure and containment.",
+      "expectedSkills": ["security-reviewer", "execution-grinder", "qa-engineer"],
+      "forbiddenSkills": ["idea-grinder"],
+      "expectedArtifact": "Exposure assessment with containment and verification",
+      "mustInclude": ["exposure", "containment", "verification"],
+      "mustAvoid": ["public exploit code", "unverified all-clear"]
     }
   ]
 }

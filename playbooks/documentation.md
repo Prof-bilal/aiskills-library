@@ -1,19 +1,45 @@
 # Documentation playbook
 
 ## Inputs
-Goal, constraints, repository state, and expected artifact.
+
+- Audience, starting state, and task to complete.
+- Verified behavior, commands, and outputs.
+- Version, compatibility, and permissions.
+- Known failures and recovery steps.
 
 ## Stages
-repo-explorer → requirements-checker → technical-writer → command/link verification
 
-## Required artifacts
-Plan, changed files or research notes, checks, and a final verification report.
+| Stage | Owner | Output | Gate |
+|---|---|---|---|
+| 1. Scope | technical-writer | Audience and task statement | One task per artifact |
+| 2. Verify | repo-explorer/engineer | Confirmed commands and behavior | Executed, not inferred |
+| 3. Draft | technical-writer | Instructions with expected output | Every command runnable |
+| 4. Test | independent reader | Completion record and gaps | Task completed without private context |
+| 5. Review | code-reviewer or peer | Accuracy findings | Names, links, and versions match |
+| 6. Publish | git-workflow | Focused documentation commit | Links and checks pass |
 
-## Decision gates
-Do not advance when required evidence, permissions, or acceptance criteria are missing. Record the blocker and escalation owner.
+## Gates
+
+- No documented behavior that was not observed or explicitly labeled as planned.
+- No real secret, token, or personal value in an example.
+- No copy-paste path with an unexplained placeholder.
+- No release note without the user-facing change and upgrade action.
+
+## Artifacts
+
+The page or runbook, command transcript, reader test notes, link check, and version reference.
 
 ## Failure handling
-Preserve the failure output, avoid repeating an unchanged approach, and return to the earliest stage whose assumption is unsupported.
+
+If a command cannot run, mark the instruction as unverified and say why. If behavior contradicts the docs, stop and route the discrepancy to the implementation owner before rewriting prose.
 
 ## Completion
-All required stages have accepted outputs, relevant checks pass, and unresolved risk is explicitly reported.
+
+The reader can complete the task, every command was executed, links resolve, and the version and permissions are explicit.
+
+## Quality bar
+
+- A reader who has never seen the project can finish without asking a question.
+- The page answers "what do I do next" at every step.
+- Failure recovery is adjacent to the step that can fail, not buried at the end.
+

@@ -1,19 +1,43 @@
 # Research playbook
 
 ## Inputs
-Goal, constraints, repository state, and expected artifact.
+
+- The decision the research supports.
+- Constraints: time, cost, risk, compatibility.
+- Existing evidence and known sources.
+- Required confidence and who will act on it.
 
 ## Stages
-requirements-checker → researcher → technical-writer → verification
 
-## Required artifacts
-Plan, changed files or research notes, checks, and a final verification report.
+| Stage | Owner | Output | Gate |
+|---|---|---|---|
+| 1. Frame | researcher | Question and answer format | Decision and constraints explicit |
+| 2. Collect | researcher | Source ledger | Primary sources prioritized and dated |
+| 3. Compare | researcher | Findings and contradictions | Consequential claims have two sources or a stated limit |
+| 4. Analyze | researcher | Options and trade-offs | Each option tied to a constraint |
+| 5. Recommend | researcher | Recommendation and confidence | Falsifier named |
+| 6. Write | technical-writer | Decision memo | Reader can act without the raw notes |
 
-## Decision gates
-Do not advance when required evidence, permissions, or acceptance criteria are missing. Record the blocker and escalation owner.
+## Gates
+
+- No recommendation before the source ledger is complete enough to audit.
+- No single-source claim on a consequential decision.
+- No benchmark comparison across incompatible methodology.
+- No "best" without naming the constraint it is best for.
+
+## Evidence standard
+
+Record fact, inference, and recommendation separately. Date fast-moving claims. Preserve the link and the exact claim used.
 
 ## Failure handling
-Preserve the failure output, avoid repeating an unchanged approach, and return to the earliest stage whose assumption is unsupported.
+
+If sources conflict, report both and lower confidence. If a critical source is inaccessible, state the gap and whether the decision can still be made.
 
 ## Completion
-All required stages have accepted outputs, relevant checks pass, and unresolved risk is explicitly reported.
+
+The ledger is auditable, contradictions are addressed, the recommendation follows from constraints, and the memo names what would change it.
+
+## Hand-off
+
+Give the decision owner the memo, the ledger, the confidence level, and the review date. Keep raw notes available but out of the decision summary. State which sources were excluded and why.
+

@@ -4,97 +4,97 @@
     {
       "category": "core",
       "name": "backend-engineer",
-      "description": "Implement reliable server-side APIs and services with explicit validation, authorization, errors, persistence, observability, and compatibility. Use for backend behavior or API implementation.",
+      "description": "Implement or change server-side APIs by fixing the contract, failure paths, and observability before code. Use when adding endpoints, changing persistence, handling retries, or debugging integration failures. Do not use for UI work, pure architecture research, or review with no implementation.",
       "path": "skills/core/backend-engineer/SKILL.md"
     },
     {
       "category": "core",
       "name": "code-reviewer",
-      "description": "Review a diff for correctness, security, maintainability, regressions, performance, and missing tests, with findings tied to concrete evidence. Use for pull requests or pre-merge review.",
+      "description": "Review a diff for correctness and regressions by tracing each changed behavior into callers, data, and tests, then ranking findings by evidence. Use for pull requests, pre-merge checks, or risky refactors. Do not use for security-only audits, product ideation, or rewriting the author's code unasked.",
       "path": "skills/core/code-reviewer/SKILL.md"
     },
     {
       "category": "grind",
       "name": "execution-grinder",
-      "description": "Persist through implementation blockers using bounded attempts, escalating diagnostics, explicit stop conditions, and honest evidence. Use when work is blocked or repeated approaches fail.",
+      "description": "Escape implementation blockers by converting failure into one new diagnostic experiment per attempt under an explicit budget and stop condition. Use when a fix fails, a test is stuck, or repeated attempts produce no new evidence. Do not use for ordinary first-attempt debugging, product decisions, or bypassing permissions.",
       "path": "skills/grind/execution-grinder/SKILL.md"
     },
     {
       "category": "core",
       "name": "frontend-engineer",
-      "description": "Implement accessible, responsive frontend behavior inside an existing component, routing, styling, and state system. Use for browser or client UI changes.",
+      "description": "Implement browser UI changes by deriving a full state matrix and preserving the existing design system, routing, and accessibility behavior. Use when changing components, forms, layouts, or client state. Do not use for API-only work, brand exploration, or backend contract design.",
       "path": "skills/core/frontend-engineer/SKILL.md"
     },
     {
       "category": "core",
       "name": "git-workflow",
-      "description": "Perform safe, reviewable Git operations with focused history, branch awareness, conflict recovery, and remote verification. Use for commits, merges, releases, and pushes.",
+      "description": "Perform Git operations safely by inspecting divergence, previewing the exact ref change, and verifying remote state and recovery. Use for commits, rebases, merges, tags, releases, and pushes. Do not use for destructive history rewrites without explicit approval or for code-authoring decisions.",
       "path": "skills/core/git-workflow/SKILL.md"
     },
     {
       "category": "grind",
       "name": "idea-grinder",
-      "description": "Pressure-test a product, technical, or business idea with high-leverage questions, counterarguments, alternatives, evidence requirements, and a falsifiable experiment. Use before recommending implementation.",
+      "description": "Pressure-test an idea by stating the riskiest assumption, comparing the best alternative, and specifying a falsifiable experiment with a decision threshold. Use before funding, building, or recommending a product, feature, or business idea. Do not use for approved implementation details, technical research, or encouragement without evidence.",
       "path": "skills/grind/idea-grinder/SKILL.md"
     },
     {
       "category": "core",
       "name": "planner",
-      "description": "Turn a request into an executable implementation plan with explicit scope, assumptions, dependencies, risks, acceptance checks, and a stopping condition. Use before non-trivial coding, migration, debugging, or release work.",
+      "description": "Turn a request into an executable plan by fixing the outcome, non-goals, dependency order, and stopping condition before work starts. Use before multi-step coding, migrations, debugging campaigns, or releases. Do not use for clarifying a vague request, coordinating live owners, or replacing code review.",
       "path": "skills/core/planner/SKILL.md"
     },
     {
       "category": "core",
       "name": "qa-engineer",
-      "description": "Design and execute risk-based quality checks across acceptance paths, boundaries, failures, compatibility, and regression surface. Use before delivery or when behavior confidence is low.",
+      "description": "Design and run risk-based verification that maps every acceptance criterion to reproducible evidence across boundaries, failures, and adjacent regressions. Use before delivery, after a bug fix, or when confidence is low. Do not use for writing product requirements, style review, or approving behavior that was not executed.",
       "path": "skills/core/qa-engineer/SKILL.md"
     },
     {
       "category": "core",
       "name": "repo-explorer",
-      "description": "Map an unfamiliar repository before implementation by tracing entry points, configuration, conventions, tests, ownership, and the smallest relevant runtime path. Use when repository context is missing or uncertain.",
+      "description": "Map an unfamiliar repository by tracing one requested behavior from entry point to tests, recording exact paths and commands. Use when onboarding, locating ownership, or before editing unknown code. Do not use for broad technology research, architecture redesign, or reading an entire monorepo without a bounded question.",
       "path": "skills/core/repo-explorer/SKILL.md"
     },
     {
       "category": "core",
       "name": "requirements-checker",
-      "description": "Turn vague requests into testable requirements by finding missing actors, states, constraints, contradictions, and acceptance evidence. Use when a request could produce rework or unsafe interpretation.",
+      "description": "Convert vague requests into testable requirements by exposing actors, states, contradictions, and acceptance evidence. Use when scope, permissions, or success are unclear, or when rework would be costly. Do not use for implementation planning, solution design, or questions that cannot change the work.",
       "path": "skills/core/requirements-checker/SKILL.md"
     },
     {
       "category": "core",
       "name": "researcher",
-      "description": "Produce source-backed technical research by defining the question, prioritizing authoritative evidence, resolving contradictions, and separating fact from inference. Use for changing topics and decisions.",
+      "description": "Produce source-backed technical research by defining the decision, prioritizing primary evidence, and recording contradictions in a source ledger. Use for technology comparisons, standards questions, or claims that change a decision. Do not use for product idea validation, hands-on implementation, or summarizing one known document.",
       "path": "skills/core/researcher/SKILL.md"
     },
     {
       "category": "core",
       "name": "security-reviewer",
-      "description": "Review a system or change for attack surface, trust boundaries, authorization, secrets, dependencies, abuse cases, and security evidence. Use for security-sensitive work or release review.",
+      "description": "Assess attack surface and exploitable paths by tracing trust boundaries, authorization, and abuse cases with concrete evidence. Use for auth, file handling, secrets, dependencies, or release review. Do not use for general style review, unauthorized penetration testing, or compliance certification.",
       "path": "skills/core/security-reviewer/SKILL.md"
     },
     {
       "category": "core",
       "name": "simplify",
-      "description": "Reduce unnecessary complexity while preserving required behavior, safety, observability, and maintainability. Use when a design, implementation, or plan has speculative layers or duplication.",
+      "description": "Reduce complexity by proving behavior invariants, classifying each abstraction, and removing the smallest reversible layer. Use for duplicated logic, speculative abstraction, or code that is hard to change safely. Do not use for performance tuning without a measured bottleneck, unclear-behavior rewrites, or cosmetic style changes.",
       "path": "skills/core/simplify/SKILL.md"
     },
     {
       "category": "orchestration",
       "name": "skill-router",
-      "description": "Route a request to the smallest compatible set of skills and define dependencies, safe parallelism, hand-offs, permissions, and final verification. Use when work spans domains or stages.",
+      "description": "Route a request to the smallest set of skills by classifying the deliverable, then define dependency order, parallel lanes, and hand-off artifacts. Use when work spans domains or stages, or when several skills could apply. Do not use for executing the work, planning a single-skill task, or coordinating an already-approved workflow.",
       "path": "skills/orchestration/skill-router/SKILL.md"
     },
     {
       "category": "core",
       "name": "technical-writer",
-      "description": "Write accurate developer documentation from verified behavior, runnable examples, clear recovery paths, and explicit assumptions. Use for READMEs, API docs, runbooks, and release notes.",
+      "description": "Write developer documentation by executing the described path and recording real commands, outputs, and recovery steps. Use for READMEs, runbooks, API docs, migration guides, and release notes. Do not use for marketing copy, speculative roadmaps, or documenting behavior that was not observed.",
       "path": "skills/core/technical-writer/SKILL.md"
     },
     {
       "category": "orchestration",
       "name": "workflow-coordinator",
-      "description": "Coordinate complete feature, bug-fix, research, security, documentation, release, and multi-agent workflows using bounded playbooks and accepted artifacts. Use when a request needs several dependent stages.",
+      "description": "Coordinate a multi-stage workflow by enforcing stage inputs, acceptance gates, and evidence-preserving hand-offs from a selected playbook. Use for features, releases, incidents, or multi-agent delivery with dependent stages. Do not use for single-step tasks, choosing which skills apply, or executing specialist work yourself.",
       "path": "skills/orchestration/workflow-coordinator/SKILL.md"
     }
   ]

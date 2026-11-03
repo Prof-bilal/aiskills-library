@@ -21,19 +21,30 @@ Use workflow-coordinator to plan a complete feature delivery.
 Use execution-grinder when implementation is blocked.
 ```
 
+Worked examples under `examples/` show the prompt, route, output excerpt, verification, and the anti-pattern each skill prevents.
+
 ## Layout
 
 Canonical skills live under `skills/<category>/<skill-name>/SKILL.md`. The generated `.agents/skills` and `.claude/skills` directories provide client-compatible views. References, templates, examples, playbooks, and scripts are loaded only when needed.
+
+## Quality standard
+
+Every skill must define activation and exclusions, required context, a bounded workflow, skill-specific decision rules, failure modes, reproducible verification, an output contract, escalation conditions, and direct reference links. The full rubric is in `references/skill-quality-standard.md`.
+
+`evaluation-cases.json` is a behavioral routing suite: each case names the expected skills, the forbidden nearest neighbors, the required artifact, and the anti-patterns to avoid. `scripts/check-skill-quality.mjs` rejects shared boilerplate, weak descriptions, missing sections, stub references, and placeholder text.
 
 ## Validate
 
 ```bash
 node scripts/build-index.mjs
 node scripts/validate-skills.mjs
+node scripts/check-skill-quality.mjs
 node scripts/check-links.mjs
 node scripts/check-evaluation.mjs
 node scripts/export-agent-views.mjs
 ```
+
+All six commands must pass before a skill change is considered complete.
 
 The project uses original instructions and links to public standards. See `sources.json` before adapting public material.
 
